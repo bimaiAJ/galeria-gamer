@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GAMETIME CO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --bg:#0b0f1a;
+    --panel:#0f1724;
+    --accent:#00e6a8;
+    --accent-2:#6f8cff;
+    --glass: rgba(255,255,255,0.04);
+    --muted: #9aa7c7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Orbitron', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+    background: radial-gradient(ellipse at 10% 10%, rgba(111,140,255,0.08), transparent 8%),
+                radial-gradient(ellipse at 90% 90%, rgba(0,230,168,0.03), transparent 8%),
+                var(--bg);
+    color: #e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+  }
+  .card{
+    width:100%;
+    max-width:1100px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:14px;
+    padding:26px;
+    box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+    backdrop-filter: blur(6px);
+  }
+  header{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:72px;height:72px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P';
+    font-size:11px;color:#04101a;box-shadow:0 6px 18px rgba(111,140,255,0.12), inset 0 -6px 18px rgba(0,0,0,0.12);
+  }
+  h1{font-size:18px;margin:0}
+  p.lead{margin:0;color:var(--muted);font-size:12px}
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); /* Más ancho para las imágenes */
+    gap:14px;
+    margin-top:18px;
+  }
+  .tile{
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    border:1px solid rgba(255,255,255,0.04);
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.05));
+    transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+  }
+  .tile:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(7,10,20,0.6)}
+  .thumb{
+    display:block;
+    width:100%;
+    height:300px; /* Aumenta la altura para mostrar mejor la imagen */
+    object-fit: contain; /* Ajusta la imagen sin recortarla */
+    background: var(--bg); /* Para ver bordes si la imagen no llena todo */
+  }
+  .meta{padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .title{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tag{font-size:11px;color:var(--muted)}
+  footer{margin-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+  .credits{opacity:0.8}
+</style>
+
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="logo">GAME<br/>TIME CO</div>
+      <div>
+        <h1>GAMETIME CO</h1>
+        <p class="lead">TORNEOS Y CONVIVENCIA</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="gallery" id="gallery">
+        <!-- Las imágenes se cargarán automáticamente con JS -->
+      </div>
+    </main>
+
+    <footer>
+      <div class="credits">Alumnos de 8vo Semestre de Ingeniería en Sistemas</div>
+    </footer>
+  </div>
+
+  <script>
+    // Lista de imágenes que tengas en la carpeta "imagenes"
+    const imagenes = ["imagen1.jpg", "imagen2.jpg"]; // <- Cambia los nombres según tus archivos
+
+    const gallery = document.getElementById("gallery");
+
+    imagenes.forEach(img => {
+      gallery.innerHTML += `
+        <article class="tile">
+          <img class="thumb" src="imagenes/${img}" alt="${img}">
+          <div class="meta">
+            <div class="title">Disfruta!!!!</div>
+            <div class="tag">JUEGAAA!!!</div>
+          </div>
+        </article>
+      `;
+    });
+  </script>
+</body>
+</html>
